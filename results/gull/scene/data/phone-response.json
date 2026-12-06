@@ -1,0 +1,77 @@
+{
+  "model": "luminance_curve",
+  "reference_width": 1000,
+  "seed": 2840,
+  "embed_srgb": true,
+  "exposure_ev": 0.0,
+  "white_balance": [
+    1,
+    1,
+    1
+  ],
+  "saturation": 1,
+  "curve_in": [
+    0,
+    0.14,
+    0.34,
+    0.5,
+    0.67,
+    0.8,
+    0.9,
+    0.96,
+    1.06,
+    1.28,
+    2.75
+  ],
+  "curve_out": [
+    0.0,
+    0.14,
+    0.34,
+    0.5,
+    0.67,
+    0.8,
+    0.899,
+    0.955,
+    0.98,
+    0.991,
+    0.999
+  ],
+  "vignette": 0.015,
+  "bloom_fraction": 0,
+  "surround_width": 120,
+  "surround_sigma_px": 4,
+  "local_contrast": 0.025,
+  "blur_sigma_px": 0,
+  "sharpen_radius_px": 0.85,
+  "detail_limit": 0.065,
+  "peak_radius_px": 2,
+  "sharpen_gain": 0,
+  "highlight_sharpen": 0.09,
+  "highlight_start": 0.55,
+  "highlight_span": 0.36,
+  "texture_gain": 0.07,
+  "texture_sigmas_px": [
+    0.65,
+    2.1
+  ],
+  "texture_limit": 0.036,
+  "channel_shoulder_gain": 0.95,
+  "channel_shoulder_start": 0.983,
+  "noise_y": [
+    0,
+    0.27,
+    0.5,
+    0.78,
+    1
+  ],
+  "noise_sigma": [
+    0.329,
+    0.405,
+    0.293,
+    0.108,
+    0.054
+  ],
+  "chroma_noise": 0.18,
+  "chroma_sigma_px": 0.52,
+  "noise_radial_gain": 0.1
+}

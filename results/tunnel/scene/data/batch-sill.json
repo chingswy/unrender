@@ -1,0 +1,12 @@
+{
+  "reveal_shift_m": -0.05901,
+  "width_scale": 1.523,
+  "cap_gain": 0.5547,
+  "reveal_gain": 0.5469,
+  "station_range_m": [
+    32,
+    55
+  ],
+  "reference_valley_z_m": 0.667,
+  "prior_valley_z_m": 0.734
+}

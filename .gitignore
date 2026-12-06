@@ -15,7 +15,6 @@ env
 # Not in the first release (kept locally)
 results/penguin_cake/
 results/bedroom/
-tests/example_renders/bedroom/
 # Original photographs and local reference notes.
 /examples/
 # Local reference datasets may also be linked from examples.
@@ -27,7 +26,6 @@ examples/counter
 .venv/
 # Renders are rebuilt from the commands in each example README.
 results/*/renders/
-tests/example_renders/*/*.png
 # Videos are rebuilt from the commands in the example READMEs.
 *.[mM][pP]4
 *.[mM][oO][vV]
@@ -35,3 +33,7 @@ tests/example_renders/*/*.png
 *.[mM][kK][vV]
 *.[aA][vV][iI]
 *.[mM]4[vV]
+# Regression checks against local reference renders stay local.
+/tests/
+scripts/check_example.py
+results/tunnel/scene/checks/rebuild.py

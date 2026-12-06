@@ -79,7 +79,7 @@ Finished cases, each with scene code, texture assets and a README with the comma
 - [results/gull](results/gull/): a gull on a lakeside railing, with a camera orbit, a water loop and studio turntables.
 - [results/tunnel](results/tunnel/): a road tunnel through a car's windshield, with a driving video and truck views.
 
-To run the examples, export `BLENDER` and `PYTHON` as the executables from Install. `python3 scripts/check_example.py tunnel` renders the still and the clay pass; the first run stores them as local references, later runs compare against them.
+To run the examples, export `BLENDER` and `PYTHON` as the executables from Install.
 
 ## Layout
 

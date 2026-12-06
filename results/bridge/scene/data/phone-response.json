@@ -1,0 +1,189 @@
+{
+  "scatter_weights": [
+    0.001,
+    0.0006
+  ],
+  "scatter_knee": 75,
+  "scatter_green_cross": [
+    0.022,
+    0.13
+  ],
+  "direct_white": 2.0,
+  "vignette_ev": 0.025,
+  "exposure_ev": 0.02148,
+  "black_lift": 0.00065,
+  "shoulder": 0.88,
+  "highlight_white": 1.002,
+  "local_strength": 0.009,
+  "shot_noise": 0.0027,
+  "read_noise": 0.00068,
+  "chroma_noise": 0.9,
+  "sharpen": 0.33,
+  "deposit_scatter": 0.0,
+  "model": "dual_exposure",
+  "seed": 3291,
+  "reference_width": 1333,
+  "sensor_scale": 1.0,
+  "embed_srgb": true,
+  "direct_knee": 0.64,
+  "direct_sigmas": [
+    0.32,
+    0.34
+  ],
+  "radii_px": [
+    2.2,
+    7.0
+  ],
+  "white_balance": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "corner_offsets_rb": [
+    -0.09,
+    0.1
+  ],
+  "local_radius_px": 27.0,
+  "core_gain": 0.0,
+  "core_sigma": 0.85,
+  "core_rgb": [
+    0.96,
+    1,
+    1.06
+  ],
+  "neutral_threshold": 1,
+  "vignette_terms": [
+    0.4,
+    0.6
+  ],
+  "middle_gray": 0.18,
+  "local_log_range": [
+    -10,
+    2
+  ],
+  "luma_noise_sigma": [
+    0.52,
+    0.31
+  ],
+  "luma_noise_mix": [
+    0.8,
+    0.48
+  ],
+  "luma_noise_gain": 0.78,
+  "chroma_noise_sigma": [
+    0.7,
+    0.52
+  ],
+  "sharpen_radius_px": 0.88,
+  "sharpen_gate": [
+    0.005,
+    0.05,
+    1.05,
+    0.13
+  ],
+  "grain_min_sigma": 0.34,
+  "grain_scale": 1.0,
+  "grain_bands": [
+    [
+      1.8,
+      0.24
+    ]
+  ],
+  "jpeg_tables": [],
+  "jpeg_subsampling": 0,
+  "colour_correction": {
+    "code_knots": [
+      0.0,
+      10.0,
+      17.0,
+      24.0,
+      33.0,
+      50.0,
+      85.0,
+      125.0,
+      165.0,
+      200.0,
+      223.0,
+      239.0,
+      250.0,
+      255.0
+    ],
+    "neutral_offset": [
+      [
+        -7.818,
+        -2.1169,
+        4.2041
+      ],
+      [
+        -7.5488,
+        -4.2609,
+        1.148
+      ],
+      [
+        -5.5068,
+        -3.7244,
+        -2.139
+      ],
+      [
+        -1.8668,
+        -0.0844,
+        1.501
+      ],
+      [
+        1.0,
+        1.0,
+        2.0
+      ],
+      [
+        -2.0,
+        -3.0,
+        -1.0
+      ],
+      [
+        -6.0,
+        -6.0,
+        -6.0
+      ],
+      [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.2884,
+        -0.1051,
+        0.2832
+      ],
+      [
+        1.0716,
+        0.5675,
+        1.0666
+      ],
+      [
+        0.9992,
+        1.2054,
+        2.3208
+      ]
+    ],
+    "green_correction": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}
