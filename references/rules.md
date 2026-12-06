@@ -1,0 +1,16 @@
+# Rules
+
+These hold in every stage.
+
+- Scenes, objects and characters are all **entities** in one tree. The environment is an entity too.
+- No reconstruction, depth, normal or segmentation networks. OpenCV, COLMAP and image generation (the agent's built-in image tool) are allowed.
+- Geometry must be right and authored in code; never import models. Textures may come from projecting or cropping the reference, or from a texture library (Poly Haven via [fetch_textures.py](../scripts/fetch_textures.py)), but never hide wrong geometry.
+- **Textures are readable surface images.** Open each texture and identify its surface colour, roughness, height or mask. Use a de-lit photo crop, library texture or procedural pattern. A per-texel photo/render ratio bakes lighting and reflections into the surface. Fix the mismatch in geometry, lighting or material parameters. Never ship fitted residuals or gain maps. For a repeating swatch, blend opposite edges in their original orientation and keep the physical scale of the trimmed tile. Store only the covered region. Mirrored copies, repeated strips and stretched edge rows are padding. JPEG (quality about 90) is fine for colour.
+- Unseen parts come from generated views, not guesses. Renders may correct generated views. Record trade-offs where views disagree.
+- Proportions matter, absolute scale does not. Real-world knowledge is allowed.
+- Use the latest Blender and Cycles: the binary in `$BLENDER` as given by the task file. Never fall back to an older Blender found on the machine. Run the Python tools with `$PYTHON` from the task file. If either path fails, stop and report; do not search for another.
+- **Working resolution.** Iterate, compare and accept with large references and renders scaled down so the short edge is about 1000 px; a smaller reference stays at its own size. Use the full native resolution of a large reference only when the request asks for it, for example for 2K textures or a high-resolution deliverable.
+- Code is the source of truth. Every render builds the scene from code and config from scratch; never open or patch an earlier `.blend`. A `.blend` is only output.
+- Metrics serve judgment, they do not replace it. A structure must stay plausible (continuous, closed, supported, symmetric where the real thing is) even where a reference or generated view disagrees; generated views are often inconsistent across views. Decide such parts by what the object is, then fit.
+- Topology follows [topology.md](methods/topology.md). Contact, soft goods, texture scale and material checks: [realism.md](methods/realism.md).
+- **Text and glyphs.** Record each character. Trace the rectified reference stroke by stroke or use a matching installed font. Compare the outline with the reference and use a known glyph to check ambiguous joins and enclosed spaces. Keep the approved outlines and placement through later stages. Recheck and record any revision. Leave unmarked surfaces blank and use fictional identifiers for people and vehicles.

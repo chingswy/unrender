@@ -1,0 +1,29 @@
+# Realism methods
+
+Reusable methods for geometry, materials and lighting at L2–L4.
+
+## Geometry and contact (L2)
+
+- **Supports first.** Build what carries weight before what rests on it: floor, bed frame, mattress, then duvet and pillows; chair, then cushion, then throw. Place resting parts on the evaluated support surface (BVH ray cast), not at hand-set heights. Check contacts from a low inspection camera: no gaps, no interpenetration.
+- **Soft goods by simulation.** Duvets, garments on hooks, curtains, throws: Blender cloth in `build.py` with fixed parameters, fixed frame count and pins (hooks, seams), colliding against copies of the evaluated supports; then freeze the result (apply the modifier) and add thickness (Solidify) and smoothing (Subdivision). Same code, same result every build. Shape comes from physics and pins, not from fitting a view. Start from the real construction: a garment is sewn panels (front, back, sleeves as tubes, collar), a duvet is a filled cover with a corner radius, so the folds have the right scale and the silhouette has volume; a single sheet hung on a peg reads as a slab with knife edges. Drape around the signed distance to rounded corners; bending on two axes separately makes a point at the corner. Folds of several centimetres are cloth geometry; the millimetre crinkle on top of them is displacement or bump in L3.
+- **Scale separation.** Each detail scale is carried once: large folds and creases by geometry, fine wrinkles, grain and pores by texture. Do not stack bump on a scale the mesh already shows (leather folds, plaster undulation).
+- **Folded wings.** Lay flight feathers and shorter coverts in overlapping rows along the shell. Seat the full width of each vane and let shoulder and flank feathers cover the join. Check clearance at face centres as well as vertices. Look down on the tail and check which shafts sit above it where they cross. For a tucked wing, trace the visible lower margin in the photo and check which surface the camera actually sees there. Bury the roots, round the free tips, and carry the change from pearl to buff on the individual vanes. Inspect a rear three-quarter close-up for gaps between the primaries and rectrices.
+- **Feather tips and overlap.** Give the distal web a finite width and curve its last cross-section back on either side of the shaft. Long secondaries can expose just a narrow strip of each tip when folded. Check their combined outline from the photo camera, where a row of individually rounded tips can still look serrated. Sample across the width of the feather bed on a curved flank so the skin does not show through its middle.
+- **Shoulder-to-wing transition.** Stack the rounded webs in overlapping rows. Re-sample the outer surface of the laid coverts, then fit the short shoulder and flank feathers across their roots. This lets their free edges rest on both surfaces. Inspect at the photo's working resolution to see where the grey wing first reads against the breast, then inspect the same join from the side and rear for detached tips. The [rounded outline and closed vane](../../unrender/geometry/feathers.py) support both curved and asymmetric feather webs.
+- **Eyes and bills.** Fit the eye opening and lid to a close crop. Seat the cornea within the lid and distinguish its highlight from the surrounding feather shadow. Check the crown, gape, bill taper and tip in profile. Carry the colour of each cutting edge along its own mandible.
+- **Out-of-frame surfaces.** Close the room and model what shows through its windows or in reflections. Outdoors, inspect the reverse half of the camera move. Build the ground, vegetation and distant forms at their own depths.
+
+## Materials (L3)
+
+- **Texture library.** Poly Haven CC0 scans (wood veneer, leather, fabric, plaster, concrete) via [fetch_textures.py](../../scripts/fetch_textures.py), listed in `scene/textures.json`, stored in `assets/polyhaven/`. Use the scan's own roughness, normal and height; tint the color to the reference instead of repainting.
+- **UVs in metres.** Texture scale must be physical. Wood grain runs along each member's long axis; end grain is mapped separately; a veneered edge wraps from the top face.
+- **Wear and wetness.** Place wear where hands, feet or wheels touch and adjust the affected channels. On wet stone, use one surface mask for pooled water and drying patches. Use it to darken the pigment and sharpen the reflected sky.
+- **Plumage.** Cast a ray from the camera to identify the exposed feather row. Put markings on individual vanes so their edges and pale tips survive the turn. Follow the local barb direction for fine relief. Judge sheen and relief on the cheek, breast and wing under a second light.
+- **Water.** Rectify an unobstructed patch to measure ripple directions and wavelengths in metres. Put long waves in the mesh and fine ripples in the normals. Use glint width to set roughness. Bind floating objects to the evaluated surface at each phase. With the camera locked, compare the last-to-first step with adjacent frames in near water, far water and quiet sky.
+- **Skies.** Register clouds by world direction and put the distant shore on geometry so it moves against them. Match cloud type, brightness and colour beyond the photographed field. Inspect the join through the turn and in reflections on water and wet surfaces.
+
+## Checks (L3/L4)
+
+- **Lock comparable conditions** per round: camera, exposure, view transform, seed, samples and denoiser.
+- **Relight test.** Keep the camera, change the light direction once: highlights and shadows must move with the light. A material that only matches under one light is painted, not modeled.
+- **Sampling apart from modeling.** When fine lines vanish or fireflies appear, compare undenoised linear pixels, the denoised result and the normal pass at a higher sample count before changing the scene.
