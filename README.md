@@ -75,6 +75,7 @@ Requirements:
 
 Finished cases, each with scene code, texture assets and a README with the commands that render its stills and videos. Renders are not committed; the commands write them under `build/`. The original photographs stay private.
 
+- [results/bedroom](results/bedroom/): a bedroom study with six furniture assemblies, a walk to the desk, furniture turntables and the 42-second editing showcase film ([showcase](results/bedroom/scene/showcase/)).
 - [results/bridge](results/bridge/): a suspension bridge seen through a car's windshield, with two driving videos, a tower-top orbit and vehicle turntables.
 - [results/gull](results/gull/): a gull on a lakeside railing, with a camera orbit, a water loop and studio turntables.
 - [results/tunnel](results/tunnel/): a road tunnel through a car's windshield, with a driving video and truck views.

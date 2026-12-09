@@ -50,6 +50,30 @@ def cycles(scene, samples=128, seed=0, denoise=True, view_transform='AgX'):
     gpu(scene)
 
 
+def independent_frames(scene, *, seed=None):
+    """Start a fresh render session for each still and keep the Cycles seed fixed.
+
+    Rebuilding the session avoids stale shaders on Metal when geometry or lights
+    change between frames. Omit seed to use the scene's existing sampling pattern.
+    """
+    scene.render.use_persistent_data = False
+    scene.cycles.use_animated_seed = False
+    if seed is not None:
+        scene.cycles.seed = seed
+
+
+def guided_oidn(scene, *, quality='HIGH', store_passes=False, enabled=True):
+    """Configure OIDN with accurately prefiltered albedo and normal guides."""
+    settings = scene.cycles
+    settings.use_denoising = enabled
+    settings.denoiser = 'OPENIMAGEDENOISE'
+    settings.denoising_input_passes = 'RGB_ALBEDO_NORMAL'
+    settings.denoising_prefilter = 'ACCURATE'
+    settings.denoising_quality = quality
+    if store_passes:
+        scene.view_layers[0].cycles.denoising_store_passes = True
+
+
 def output(scene, path, linear=False):
     """PNG for display, or 32-bit scene-linear EXR when camera effects develop it later."""
     settings = scene.render.image_settings

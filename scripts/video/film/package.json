@@ -1,0 +1,11 @@
+{
+  "name": "@unrender/film-ui",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data-driven overlays for full-HD Remotion compositions",
+  "main": "index.ts",
+  "peerDependencies": {
+    "react": "19.3.1",
+    "remotion": "4.0.548"
+  }
+}

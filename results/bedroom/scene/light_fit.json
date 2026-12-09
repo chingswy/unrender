@@ -1,0 +1,32 @@
+{
+  "room": {
+    "powers": {
+      "panel": 1.0,
+      "ceiling": 0.174852,
+      "key": 0.365452,
+      "return": 0.092408,
+      "cross": 0.103861,
+      "desk wash": 0.01672,
+      "aisle wash": 0.142202
+    },
+    "exposure": -0.126034,
+    "balance": [
+      0.979625,
+      1,
+      1.003384
+    ]
+  },
+  "studio": {
+    "powers": {
+      "sky": 1.0,
+      "softbox": 0.051008,
+      "strip": 0.122676
+    },
+    "exposure": 0.261818,
+    "balance": [
+      1.120331,
+      1,
+      0.885927
+    ]
+  }
+}

@@ -14,7 +14,6 @@ examples/*.PNG
 env
 # Not in the first release (kept locally)
 results/penguin_cake/
-results/bedroom/
 # Original photographs and local reference notes.
 /examples/
 # Local reference datasets may also be linked from examples.

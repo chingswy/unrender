@@ -1,1 +1,1 @@
-"""Beside geometry. Materials, UVs and the texture library: pigment (de-lit seamless swatches)."""
+"""Materials and appearance. pigment prepares seamless swatches and paint grades display RGB."""
